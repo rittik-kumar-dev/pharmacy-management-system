@@ -6,6 +6,7 @@ from main import (BG, PANEL, TEXT, MUTED, ACCENT, BORDER, ROW_ODD, ROW_EVEN,
 from medicine import get_all_medicines, get_medicine_by_id
 from sale import (add_to_cart, complete_sale, SaleError, PriceChanged,
                   CheckoutUncertain, shop_now)
+from receipt import generate_and_open_receipt
 
 
 class SalesFrame(tk.Frame):
@@ -218,6 +219,7 @@ class SalesFrame(tk.Frame):
         else:
             self.clear_cart()
             messagebox.showinfo("Sale Completed", f"Sale ID {sale_id} completed successfully.")
+            generate_and_open_receipt(sale_id, parent=self)
             self.refresh_medicines()
             self.controller.frames["DashboardFrame"].on_show()
         finally:
