@@ -180,7 +180,6 @@ class MedicineFrame(tk.Frame):
         PLACEHOLDER = "Search by name, generic or strength..."
         self._search_placeholder = PLACEHOLDER
         self._search_var = tk.StringVar()
-        self._search_var.trace("w", lambda *_: self._filter_table())
 
         search = tk.Entry(search_row, textvariable=self._search_var,
                           font=FONT_INPUT, bg=PANEL, fg=MUTED,
@@ -262,6 +261,7 @@ class MedicineFrame(tk.Frame):
         del_row.pack(fill="x", pady=(8, 0))
         self._lbl_row_count = tk.Label(del_row, text="", bg=BG, fg=MUTED, font=FONT_SMALL)
         self._lbl_row_count.pack(side="left")
+        self._search_var.trace("w", lambda *_: self._filter_table())
 
     # ── CRUD handlers ────────────────────────────────────────────
     def _fields(self):
