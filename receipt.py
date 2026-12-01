@@ -160,7 +160,7 @@ def generate_receipt(sale_id, open_after=True):
 
 
 def generate_and_open_receipt(sale_id, parent=None):
-    """Keep receipt errors visible but isolated from the already committed sale."""
+   
     try:
         return generate_receipt(sale_id)
     except Exception as error:

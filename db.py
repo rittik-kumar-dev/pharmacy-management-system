@@ -13,10 +13,7 @@ except Exception as e:
     
 
 def init_admin_table():
-    """
-    Creates the 'admins' table if it doesn't already exist.
-    Runs once at startup so you never have to manually create it in MySQL Workbench.
-    """
+   
     cursor = conn.cursor()
     query = """
     CREATE TABLE IF NOT EXISTS admins (
@@ -31,7 +28,6 @@ def init_admin_table():
     cursor.close()
 
 
-# Run it as soon as db.py is imported anywhere in the project,
 # so the table always exists before login.py or auth.py needs it.
 init_admin_table()
 

@@ -6,7 +6,7 @@ from decimal import Decimal, InvalidOperation
 from tkinter import ttk, messagebox
 from medicine import add_medicine, get_all_medicines, get_medicine_by_id, update_medicine, delete_medicine, validate_rack_number
 
-# ─── Color Palette ───────────────────────────────────────────────
+#  Color Palette 
 BG        = "#0F1117"
 PANEL     = "#1A1D27"
 ACCENT    = "#00C2A8"
@@ -64,7 +64,7 @@ def labeled_entry(parent, label_text, row, show=None, compact=False):
     return var
 
 
-# ─── Medicine CRUD Screen ──────────────────────────────────────────
+#  Medicine CRUD Screen 
 class MedicineFrame(tk.Frame):
     def __init__(self, parent, controller):
         super().__init__(parent, bg=BG)
@@ -77,7 +77,7 @@ class MedicineFrame(tk.Frame):
     def on_show(self):
         self.refresh_table()
 
-    # ── Layout skeleton ──────────────────────────────────────────
+    #  Layout skeleton 
     def _build_ui(self):
         tk.Label(self, text="Medicine Inventory", bg=BG, fg=TEXT,
                  font=("Segoe UI", 16, "bold")).pack(anchor="w", padx=12, pady=(8, 4))
@@ -88,7 +88,7 @@ class MedicineFrame(tk.Frame):
         self._build_sidebar(body)
         self._build_main(body)
 
-    # ── Sidebar (form) ───────────────────────────────────────────
+    #  Sidebar (form) 
     def _build_sidebar(self, parent):
         sidebar = tk.Frame(parent, bg=PANEL, width=280)
         sidebar.pack(side="left", fill="y", padx=(12, 6), pady=8)
@@ -167,7 +167,7 @@ class MedicineFrame(tk.Frame):
         lbl.pack(side="right")
         return lbl
 
-    # ── Main table area ──────────────────────────────────────────
+    #  Main table area 
     def _build_main(self, parent):
         main = tk.Frame(parent, bg=BG)
         main.pack(side="left", fill="both", expand=True, padx=(0, 12), pady=12)
@@ -263,7 +263,7 @@ class MedicineFrame(tk.Frame):
         self._lbl_row_count.pack(side="left")
         self._search_var.trace("w", lambda *_: self._filter_table())
 
-    # ── CRUD handlers ────────────────────────────────────────────
+    #  CRUD handlers 
     def _fields(self):
         return (self._var_name.get().strip(),
                 self._var_price.get().strip(),
@@ -375,7 +375,7 @@ class MedicineFrame(tk.Frame):
         self._btn_delete.config(state="normal")
         self._btn_save.config(state="disabled")
 
-    # ── Table helpers ────────────────────────────────────────────
+    #  Table helpers 
     def refresh_table(self):
         try:
             self._all_data = get_all_medicines()
@@ -412,7 +412,7 @@ class MedicineFrame(tk.Frame):
         self._lbl_total.config(text=str(len(rows)))
         self._lbl_low.config(text=str(low), fg=DANGER if low else ACCENT)
 
-    # ── Form utils ───────────────────────────────────────────────
+    
     def _clear_form(self):
         for v in (self._var_name, self._var_generic, self._var_strength,
                   self._var_price, self._var_stock, self._var_expires, self._var_rack):

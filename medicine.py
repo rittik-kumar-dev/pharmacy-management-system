@@ -14,7 +14,7 @@ def validate_rack_number(value):
 
 def add_medicine(name,price ,stock,expires_date,generic=None,strength=None,rack_number=None):
     rack_number = validate_rack_number(rack_number)
-    cursor=conn.cursor() # cursor is truck which carry query, conn is bridge to mysql
+    cursor=conn.cursor() 
     query="""
     INSERT INTO medicines(name,price,stock,expires_date,generic,strength,rack_number)
     VALUES(%s,%s,%s,%s,%s,%s,%s)
@@ -23,8 +23,8 @@ def add_medicine(name,price ,stock,expires_date,generic=None,strength=None,rack_
     # Using placeholders prevents SQL Injection means security risk
     values=(name,price,stock,expires_date,generic or None,strength or None,rack_number)
     
-    cursor.execute(query,values)  # curson run it on mysql server and take data into it(cursor)
-    conn.commit() # save data in mysql
+    cursor.execute(query,values)  
+    conn.commit() 
     cursor.close()
     
     print("Medicine Added Successfully")

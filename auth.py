@@ -6,10 +6,7 @@ import mysql.connector
 # Never store passwords as plain text in the database.
 # bcrypt.hashpw() turns "mypassword123" into something like:
 #   $2b$12$KIXaB3n6f8m0eZ...   (this is called a "hash")
-# It also adds a random "salt" automatically, so even two admins
-# with the same password get different hashes in the database.
-# bcrypt.checkpw() re-hashes the typed password with the same salt
-# and compares — it never needs to "decrypt" anything.
+
 
 
 def admin_exists():
@@ -59,7 +56,7 @@ def verify_admin(username, password):
     cursor.close()
 
     if not row:
-        return False  # no such admin
+        return False  # no  admin
 
     stored_hash = row["password_hash"].encode("utf-8")
     return bcrypt.checkpw(password.encode("utf-8"), stored_hash)

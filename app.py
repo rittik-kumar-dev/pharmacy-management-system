@@ -11,7 +11,7 @@ DANGER = "#E05C5C"
 
 class App(tk.Tk):
     def __init__(self):
-        super().__init__() #parent class tk.Tk-এর constructor call করে
+        super().__init__() #parent class tk.Tk constructor call 
         self.title("Medicine Shop Management System")
         self.geometry("1280x720+80+60")
         self.minsize(1100, 680)
